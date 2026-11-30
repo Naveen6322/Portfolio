@@ -4,33 +4,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>About Me | Naveen Ram RM</title>
-
+  <title>About — Naveen Ram RM</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
   <link rel="stylesheet" href="{% static 'css/about.css' %}">
+  <script defer src="{% static '/js/theme.js' %}"></script>
 </head>
 
 <body>
   <header>
-
-<center>
-    
-    <h1>Welcome to My Portfolio</h1>
-
-        
-
-      <h1 class="logo">Naveen Ram RM</h1>
-      <nav>
-        <div class="card" id="skills">
-		
+    <div class="header-inner">
+      <div class="logo-container">
+        <img src="{% static '/images/logo.svg' %}" alt="Logo" class="logo" />
+        <div class="name">Naveen Ram R M</div>
+      </div>
+      <nav id="nav-menu">
         <a href="{% url 'home' %}">Home</a>
         <a href="{% url 'about' %}" class="active">About</a>
         <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'resume' %}">Resume</a>
         <a href="{% url 'contact' %}">Contact</a>
-        </center>
-        </div>
       </nav>
+      <div class="icons">
+        <button id="search-btn" aria-label="Search">🔍</button>
+        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+      </div>
     </div>
   </header>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-modal">
+      <div class="search-header">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Search pages..." autocomplete="off" />
+        <button id="search-close" aria-label="Close">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
 
   <section class="about-section">
     <div class="about-container">
@@ -40,57 +52,66 @@
 
       <div class="about-content">
         <h2>About Me</h2>
-        <p1>
-          Hello! I’m <strong>Naveen Ram RM</strong>, a passionate and creative developer specializing in 
-          <span class="highlight">web and software development</span>. I enjoy turning complex problems 
-          into simple, beautiful, and efficient digital solutions.
-        </p1>
-
         <p>
-          With hands-on experience in <strong>Python, Django, HTML, CSS, and JavaScript</strong>, 
-          I build responsive and functional web applications. I’m always curious about new technologies 
-          and enjoy continuous learning to stay ahead in the ever-evolving tech world.
+          Hello! I'm <strong>Naveen Ram RM</strong>, an entry-level
+          <span class="highlight">SAP ABAP Developer</span> and
+          <span class="highlight">Python/Django Backend Developer</span>.
+          I enjoy turning complex problems into simple, efficient digital solutions.
         </p>
 
         <p>
-          My goal is to create impactful projects that make people’s lives easier and showcase the 
-          potential of smart software solutions. I’m also interested in IoT projects and have built 
-          several prototypes using Arduino and ESP modules.
+          Trained in SAP ABAP Reports, Module Pool programming, Data Dictionary design,
+          Open SQL, and Function Modules at <strong>Innoval Solutions</strong>.
+          I also have hands-on backend experience from two internships —
+          building REST APIs with <strong>Django REST Framework</strong> at Unfold, and
+          developing ERP web modules at <strong>eCentric Consultancy Services (Tuhund ERP)</strong>.
+        </p>
+
+        <p>
+          With a strong foundation in <strong>C, C++, DSA, OOP</strong>, and
+          <strong>ERP fundamentals</strong>, I'm seeking a
+          Junior SAP ABAP Developer / SAP ABAP Consultant role where I can grow
+          and contribute to impactful enterprise solutions.
         </p>
 
         <div class="info-cards">
           <div class="card">
-            <i class="fa fa-graduation-cap"></i>
-            <h3>Education</h3>
-            <p>Bachelor of Commerce with Information Technology</p>
-            <p>Master of Computer Applications</p>
-            <p><small>Focused on web technologies and embedded systems.</small></p>
+            <h3>🎓 Education</h3>
+            <p><strong>Master of Computer Applications</strong></p>
+            <p>St. Joseph's University, Bangalore — 2025</p>
+            <p><strong>B.Com (Information Technology)</strong></p>
+            <p>The American College, Madurai — 2023</p>
           </div>
 
           <div class="card">
-            <i class="fa fa-laptop-code"></i>
-            <h3>Expertise</h3>
-            <p>Web Development, Python, Django, Embedded IoT Projects</p>
+            <h3>💻 Expertise</h3>
+            <p>SAP ABAP, Module Pool, Data Dictionary, Python, Django, REST APIs, C, C++, DSA, IoT</p>
           </div>
 
           <div class="card">
-            <i class="fa fa-bullseye"></i>
-            <h3>Objective</h3>
-            <p>To grow as a full-stack developer and create impactful, innovative tech solutions.</p>
+            <h3>🎯 Objective</h3>
+            <p>To grow as a Junior SAP ABAP Developer / Consultant and create impactful enterprise solutions.</p>
           </div>
         </div>
 
         <div class="social-links">
-          <a href="https://www.linkedin.com/in/naveen-ram-188ab1221" target="_blank"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="mailto:your.email@example.com"><i class="fa fa-envelope"></i></a>
+          <a href="https://www.linkedin.com/in/naveen-ram-188ab1221" target="_blank">💼 LinkedIn</a>
+          <a href="https://github.com/" target="_blank">🐙 GitHub</a>
+          <a href="https://mail.google.com/mail/?view=cm&to=naveenram0603@gmail.com" target="_blank">✉️ Email</a>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© 2025 Naveen Ram RM | All Rights Reserved</p>
+    <p>© 2025 Naveen Ram RM</p>
+    <div class="footer-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'projects' %}">Projects</a>
+      <a href="{% url 'resume' %}">Resume</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
   </footer>
 </body>
 </html>

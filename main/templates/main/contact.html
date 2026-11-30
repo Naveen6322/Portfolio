@@ -3,34 +3,122 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Contact Me</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Naveen Ram R M</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
   <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+  <script defer src="{% static '/js/theme.js' %}"></script>
 </head>
 <body>
-  <div class="container">
-    <h1>Contact Me</h1>
+  <header>
+    <div class="header-inner">
+      <div class="logo-container">
+        <img src="{% static '/images/logo.svg' %}" alt="Logo" class="logo" />
+        <div class="name">Naveen Ram R M</div>
+      </div>
+      <nav id="nav-menu">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'resume' %}">Resume</a>
+        <a href="{% url 'contact' %}" class="active">Contact</a>
+      </nav>
+      <div class="icons">
+        <button id="search-btn" aria-label="Search">🔍</button>
+        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
 
-    <form method="post" class="contact-form">
-      {% csrf_token %}
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" required>
-
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
-
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
-
-      <button type="submit" class="btn">Send</button>
-    </form>
-
-    <div class="social-links">
-      <p>Or connect with me:</p>
-      <a href="mailto:your.email@example.com">📧 Email</a> |
-      <a href="https://www.linkedin.com/in/naveen-ram-188ab1221/" target="_blank">💼 LinkedIn</a>
+  <!-- Search overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-modal">
+      <div class="search-header">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Search pages..." autocomplete="off" />
+        <button id="search-close" aria-label="Close">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
     </div>
   </div>
+
+  <div class="contact-wrapper">
+    <h1>Get In Touch</h1>
+
+    <div class="contact-grid">
+      <!-- Contact Form -->
+      <form method="post" class="contact-form">
+        {% csrf_token %}
+        <h2>Send a Message</h2>
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="What's on your mind?" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-send"><span>Send Message →</span></button>
+      </form>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>Contact Details</h2>
+        <p>Feel free to reach out. I'm always open to discussing new opportunities and ideas.</p>
+
+        <a href="https://mail.google.com/mail/?view=cm&to=naveenram0603@gmail.com" target="_blank" class="info-item">
+          <div class="icon">✉️</div>
+          <div class="details">
+            <span class="label">Email</span>
+            <span class="value">naveenram0603@gmail.com</span>
+          </div>
+        </a>
+
+        <a href="tel:+916383185744" class="info-item">
+          <div class="icon">📞</div>
+          <div class="details">
+            <span class="label">Phone</span>
+            <span class="value">+91 6383185744</span>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/naveen-ram-188ab1221/" target="_blank" class="info-item">
+          <div class="icon">💼</div>
+          <div class="details">
+            <span class="label">LinkedIn</span>
+            <span class="value">naveen-ram-188ab1221</span>
+          </div>
+        </a>
+
+        <div class="info-item">
+          <div class="icon">📍</div>
+          <div class="details">
+            <span class="label">Location</span>
+            <span class="value">Bangalore, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Naveen Ram R M</p>
+    <div class="footer-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'projects' %}">Projects</a>
+      <a href="{% url 'resume' %}">Resume</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+  </footer>
 </body>
 </html>
