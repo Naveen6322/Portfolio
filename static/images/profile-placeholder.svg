@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 720" role="img" aria-labelledby="title description">
+  <title id="title">Portfolio portrait placeholder</title>
+  <description id="description">A simple monochrome illustrated silhouette for the profile area.</description>
+  <rect width="560" height="720" fill="#dedbd2"/>
+  <circle cx="280" cy="225" r="105" fill="#111111"/>
+  <path d="M104 720c10-170 78-278 176-278s166 108 176 278H104Z" fill="#111111"/>
+  <path d="M198 194c18-51 62-82 116-72 35 7 62 29 73 61-37-23-78-30-120-17-24 7-47 17-69 28Z" fill="#f5f3ee" opacity=".28"/>
+</svg>

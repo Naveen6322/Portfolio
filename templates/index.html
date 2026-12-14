@@ -1,0 +1,298 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="intro-section" id="intro" aria-labelledby="intro-title" data-film-reveal>
+    <div class="countdown-loader" id="countdown-loader" aria-live="polite" aria-label="Film countdown">
+        <div class="countdown-ring"><span id="countdown-number">3</span></div>
+        <p>Starting reel</p>
+    </div>
+
+    <div class="intro-inner">
+        <div class="intro-copy">
+            <p class="intro-label"><span aria-hidden="true"></span> Independent creative · Bangalore</p>
+            <h1 id="intro-title">Hi, I'm <span>Naveen.</span></h1>
+
+            <div class="clapperboard" id="role-clapperboard" aria-live="polite" aria-atomic="true">
+                <div class="clapper-top" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="clapper-body">
+                    <span class="clapper-prefix">I am a</span>
+                    <strong id="role-text">Video Editor</strong>
+                    <small id="role-counter">01 / 05</small>
+                </div>
+            </div>
+
+            <div class="intro-actions">
+                <a class="film-pill film-pill-dark" href="#contact">
+                    Hire me
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <a class="film-pill film-pill-light" href="#work">
+                    See my work
+                    <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="intro-portrait">
+            <div class="portrait-reel" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="portrait-frame">
+                <div class="portrait-photo-layer">
+                    <img src="{% static 'images/IMG_3880.jpg' %}"
+                         data-fallback-src="{% static 'images/profile-placeholder.svg' %}"
+                         alt="Portrait of Naveen Ram RM"
+                         width="1200"
+                         height="1600">
+                    <span class="portrait-sweep" aria-hidden="true"></span>
+                </div>
+            </div>
+            <button class="toolkit-pill" id="toolkit-open" type="button" aria-haspopup="dialog" aria-controls="toolkit-card">
+                My toolkit
+            </button>
+        </div>
+    </div>
+</section>
+
+<div class="toolkit-modal" id="toolkit-card" role="dialog" aria-modal="true" aria-labelledby="toolkit-title" hidden>
+    <button class="toolkit-backdrop" type="button" aria-label="Close toolkit" data-toolkit-close></button>
+    <article class="toolkit-card">
+        <button class="toolkit-close" type="button" aria-label="Close toolkit" data-toolkit-close>×</button>
+        <p class="mono-label">Creative toolkit</p>
+        <h2 id="toolkit-title">Tools & skills</h2>
+        <ul>
+            <li>Adobe Photoshop</li>
+            <li>[My video editing software]</li>
+            <li>Video editing & reel pacing</li>
+            <li>Graphic design & thumbnails</li>
+            <li>Visual composition & storytelling</li>
+        </ul>
+    </article>
+</div>
+
+<section class="work-section" id="work" aria-labelledby="work-title" data-film-reveal>
+    <header class="work-heading">
+        <p class="mono-label"><span></span> Selected work</p>
+        <h2 id="work-title">Choose a reel.</h2>
+    </header>
+
+    <div class="poster-grid" id="poster-grid">
+        {% for category in categories %}
+        <button class="poster-card" type="button" data-category-slug="{{ category.slug|escape }}" data-category-name="{{ category.name|escape }}">
+            <span class="poster-number">{{ forloop.counter|stringformat:'02d' }}</span>
+            <span class="poster-art" aria-hidden="true">
+                <i></i><i></i><i></i>
+            </span>
+            <span class="poster-title">{{ category.name }}</span>
+            <span class="poster-action">View collection ↗</span>
+        </button>
+        {% empty %}
+        <button class="poster-card" type="button" data-category-slug="video-edits" data-category-name="Video Edits">
+            <span class="poster-number">01</span><span class="poster-art"><i></i><i></i><i></i></span>
+            <span class="poster-title">Video Edits</span><span class="poster-action">View collection ↗</span>
+        </button>
+        <button class="poster-card" type="button" data-category-slug="reels" data-category-name="Reels">
+            <span class="poster-number">02</span><span class="poster-art"><i></i><i></i><i></i></span>
+            <span class="poster-title">Reels</span><span class="poster-action">View collection ↗</span>
+        </button>
+        <button class="poster-card" type="button" data-category-slug="thumbnails" data-category-name="Thumbnails">
+            <span class="poster-number">03</span><span class="poster-art"><i></i><i></i><i></i></span>
+            <span class="poster-title">Thumbnails</span><span class="poster-action">View collection ↗</span>
+        </button>
+        <button class="poster-card" type="button" data-category-slug="posters" data-category-name="Posters">
+            <span class="poster-number">04</span><span class="poster-art"><i></i><i></i><i></i></span>
+            <span class="poster-title">Posters</span><span class="poster-action">View collection ↗</span>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="gallery-section" id="work-gallery" aria-labelledby="gallery-title" hidden>
+    <header class="gallery-header">
+        <button class="gallery-back" id="gallery-back" type="button">← Back to work</button>
+        <p class="gallery-kicker" id="gallery-kicker">Selected work</p>
+        <h2 id="gallery-title">Work gallery</h2>
+    </header>
+
+    <div class="gallery-grid">
+        {% for project in projects %}
+        <article class="gallery-card"
+            data-project-category="{{ project.category.slug|default:'uncategorized'|escape }}"
+            data-project-title="{{ project.title|escape }}"
+            {% if project.video_file %}data-project-video="{{ project.video_file.url }}"{% elif project.video_url %}data-project-video="{{ project.video_url|escape }}"{% endif %}
+            {% if project.thumbnail %}data-project-image="{{ project.thumbnail.url }}"{% endif %}>
+            <button class="gallery-open" type="button" aria-label="Open {{ project.title }}">
+                {% if project.thumbnail %}
+                    <img src="{{ project.thumbnail.url }}" alt="{{ project.title }} project thumbnail">
+                {% else %}
+                    <span class="gallery-placeholder" aria-hidden="true">{{ project.title|first|upper }}</span>
+                {% endif %}
+                <span class="gallery-card-meta">
+                    <b>{{ project.title }}</b>
+                </span>
+                {% if project.video_file or project.video_url %}<span class="gallery-play" aria-hidden="true">▶</span>{% endif %}
+            </button>
+        </article>
+        {% empty %}
+        <div class="gallery-empty">
+            <p>[Placeholder — add projects in the Django admin]</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="project-lightbox" id="project-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <button class="lightbox-backdrop" type="button" aria-label="Close project" data-lightbox-close></button>
+    <article class="lightbox-card">
+        <button class="lightbox-close" type="button" aria-label="Close project" data-lightbox-close>×</button>
+        <div class="lightbox-media" id="lightbox-media"></div>
+        <div class="lightbox-copy">
+            <p class="mono-label">Selected project</p>
+            <h3 id="lightbox-title"></h3>
+            <p id="lightbox-description"></p>
+        </div>
+    </article>
+</div>
+
+<section class="story-section" id="story" aria-labelledby="story-title" data-film-reveal>
+    <header class="story-heading">
+        <p class="mono-label"><span></span> My story</p>
+        <h2 id="story-title">My timeline.</h2>
+    </header>
+
+    <div class="timeline-editor" id="timeline-editor">
+        <div class="timeline-toolbar">
+            <span class="timeline-timecode" id="timeline-timecode">00:00:04</span>
+            <div class="timeline-tools" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="timeline-ruler" aria-hidden="true">
+            <span>2023</span><span>2024</span><span>2024</span><span>2025</span><span>[Year]</span>
+        </div>
+
+        <div class="timeline-tracks" id="timeline-tracks">
+            <div class="timeline-playhead" id="timeline-playhead" role="slider" tabindex="0" aria-label="Timeline playhead" aria-valuemin="1" aria-valuemax="5" aria-valuenow="4"></div>
+
+            <button class="timeline-clip" type="button" data-index="1" data-year="2023" data-time="00:00:01">
+                <small>EDU 01</small>
+                <strong>B.Com IT</strong>
+                <span>2023</span>
+            </button>
+            <button class="timeline-clip" type="button" data-index="2" data-year="2024" data-time="00:00:02">
+                <small>WORK 02</small>
+                <strong>Software Developer Intern</strong>
+                <span>Jan–Jun 2024 · e-Centric</span>
+            </button>
+            <button class="timeline-clip" type="button" data-index="3" data-year="2024" data-time="00:00:03">
+                <small>WORK 03</small>
+                <strong>Backend Developer Intern</strong>
+                <span>Jul–Sep 2024 · Unfold</span>
+            </button>
+            <button class="timeline-clip is-active" type="button" data-index="4" data-year="2025" data-time="00:00:04">
+                <small>EDU 04</small>
+                <strong>MCA</strong>
+                <span>2025</span>
+            </button>
+            <button class="timeline-clip timeline-clip-placeholder" type="button" data-index="5" data-year="[Year]" data-time="00:00:05">
+                <small>CREATIVE 05</small>
+                <strong>[Video editing & design]</strong>
+                <span>[Date range]</span>
+            </button>
+        </div>
+
+        <aside class="timeline-details" aria-live="polite">
+            <p class="mono-label" id="timeline-detail-label">Clip 04 / Education</p>
+            <h3 id="timeline-detail-title">MCA</h3>
+            <p id="timeline-detail-meta">2025 · Master of Computer Applications</p>
+            <p id="timeline-detail-copy">Completed my postgraduate degree in 2025.</p>
+        </aside>
+    </div>
+</section>
+
+<section class="contact-section" id="contact" aria-labelledby="contact-title" data-reveal>
+    <div class="contact-inner">
+        <div class="contact-main">
+            <p class="available-label"><span aria-hidden="true"></span> Available for new work</p>
+            <h2 id="contact-title">Have a video to cut?<br><span>Let's make it happen.</span></h2>
+            <p class="contact-lead">Need an edit or a visual for your project? Share the brief and I’ll get back to you with next steps.</p>
+
+            <div class="contact-actions">
+                <button class="footer-pill footer-pill-light" id="hire-open" type="button" aria-haspopup="dialog" aria-controls="contact-modal">
+                    Hire me <span class="round-arrow round-arrow-dark" aria-hidden="true">↗</span>
+                </button>
+                <a class="footer-pill footer-pill-dark" href="#work">See my work</a>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-column">
+                <h3>Work</h3>
+                <a href="#work">Video Editing</a>
+                <a href="#work">Graphic Design</a>
+                <a href="#work">Social Media</a>
+            </div>
+            <div class="footer-column">
+                <h3>Navigate</h3>
+                <a href="#hero">Home</a>
+                <a href="#story">My story</a>
+                <button type="button" id="footer-hire-open">Contact</button>
+            </div>
+            <div class="footer-column">
+                <h3>Status</h3>
+                <p>Available for work</p>
+                <p>Based in Bangalore</p>
+                <p class="footer-time">Local time <span id="footer-local-time">--:-- IST</span></p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Naveen Ram RM</p>
+                <a href="#intro">Back to top ↑</a>
+            </div>
+        </footer>
+    </div>
+
+    <button class="scroll-top-button" id="scroll-top" type="button" aria-label="Back to top">↑</button>
+</section>
+
+<div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <button class="contact-modal-backdrop" type="button" aria-label="Close contact form" data-contact-close></button>
+    <article class="contact-modal-card">
+        <button class="contact-modal-close" type="button" aria-label="Close contact form" data-contact-close>×</button>
+        <p class="mono-label">New project enquiry</p>
+        <h2 id="contact-modal-title">Tell me about the work.</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="form-message {{ message.tags }}" role="status">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form class="contact-form" method="post" action="{% url 'portfolio:index' %}#contact">
+            {% csrf_token %}
+            <label>
+                <span>Name</span>
+                <input type="text" name="name" autocomplete="name" required maxlength="120">
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" autocomplete="email" required maxlength="254">
+            </label>
+            <label>
+                <span>Project details</span>
+                <textarea name="message" rows="5" required></textarea>
+            </label>
+            <button class="contact-submit" type="submit">
+                Send message <span aria-hidden="true">↗</span>
+            </button>
+        </form>
+
+        <div class="contact-direct">
+            <span>Email</span>
+            <a href="mailto:[my email]">[my email]</a>
+            <span>Instagram</span>
+            <a href="https://www.instagram.com/tar_roadu.vlogs/" target="_blank" rel="noopener noreferrer">@tar_roadu.vlogs ↗</a>
+        </div>
+    </article>
+</div>
+{% endblock %}

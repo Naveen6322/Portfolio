@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Naveen Ram RM — junior video editor and graphic designer based in Bangalore, India.">
+    <meta name="theme-color" content="#050505">
+    <title>{% block title %}Naveen Ram RM — Video Editor & Graphic Designer{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="space-background" aria-hidden="true">
+        <canvas id="space-canvas"></canvas>
+        <div class="space-grain"></div>
+        <div class="space-vignette"></div>
+    </div>
+
+    <header class="site-header" id="site-header">
+        <a class="brand-name" href="#intro" aria-label="Naveen Ram RM, home">NAVEEN<span>/RM</span></a>
+
+        <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
+            <a href="#intro">Intro</a>
+            <a href="#work">Work</a>
+            <a href="#story">My story</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+            <span></span><span></span>
+        </button>
+
+    </header>
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="{% static 'js/main.js' %}?v=3" defer></script>
+</body>
+</html>
