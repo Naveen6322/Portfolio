@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveen Ram R M — SAP ABAP Developer</title>
+  <link rel="stylesheet" href="{% static '/css/style.css' %}" />
+  <script defer src="{% static '/js/theme.js' %}"></script>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-container">
+        <img src="{% static '/images/logo.svg' %}" alt="Logo" class="logo" />
+        <div class="name">Naveen Ram R M</div>
+      </div>
+
+      <nav id="nav-menu">
+        <a href="{% url 'home' %}" class="active">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'resume' %}">Resume</a>
+        <a href="{% url 'contact' %}">Contact</a>
+      </nav>
+
+      <div class="icons">
+        <button id="search-btn" aria-label="Search">🔍</button>
+        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-modal">
+      <div class="search-header">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Search pages... (Home, About, Projects, Resume, Contact)" autocomplete="off" />
+        <button id="search-close" aria-label="Close">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <section id="home" class="intro reveal">
+      <h1>Hi, I'm Naveen! 👋</h1>
+      <p class="tagline">SAP ABAP Developer · Python/Django Backend · REST API Engineer</p>
+      <p class="objective">
+        Entry-level <span class="highlight">SAP ABAP Developer</span> trained in Reports, Module Pool programming,
+        Data Dictionary design, Open SQL, and Function Modules, with a strong base in C, C++, DSA, OOP,
+        and ERP fundamentals, plus <span class="highlight">Python/Django</span> backend and
+        <span class="highlight">REST API</span> experience from two internships.
+      </p>
+      <p>
+        Completed <strong>MCA</strong> from
+        <em>St. Joseph's University, Bangalore</em> (2025) and
+        <strong>B.Com (IT)</strong> from
+        <em>The American College, Madurai</em> (2023).
+      </p>
+      <div class="cta-links">
+        <a href="{% url 'resume' %}" class="btn-primary">📄 View Resume</a>
+        <a href="https://www.linkedin.com/in/naveen-ram-188ab1221" target="_blank" class="btn-outline">💼 LinkedIn</a>
+        <a href="https://mail.google.com/mail/?view=cm&to=naveenram0603@gmail.com" target="_blank" class="btn-outline">✉️ Email Me</a>
+      </div>
+    </section>
+
+    <section id="experience" class="reveal">
+      <h2>Work Experience</h2>
+      <div class="experience-item">
+        <p><strong>Backend Developer Intern — Unfold</strong> <span class="badge">Jul – Sep 2024</span></p>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">Subscription-Based Clothing Platform</p>
+        <ul>
+          <li>Developed Python/Django backend features for subscription signup, renewal, and cancellation flows</li>
+          <li>Designed REST APIs for subscriptions, plans, and orders; modeled data in SQLite</li>
+          <li>Tested APIs with Postman and validated end-to-end user journeys with frontend team</li>
+        </ul>
+      </div>
+      <div class="experience-item">
+        <p><strong>Software Developer Intern — eCentric Consultancy Services</strong> <span class="badge">Jan – Jun 2024</span></p>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">Tuhund ERP</p>
+        <ul>
+          <li>Developed ERP web modules and integrated APIs with backend teams in Agile sprints</li>
+          <li>Performed testing and bug fixing across multiple ERP modules</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="training" class="reveal">
+      <h2>SAP ABAP Training</h2>
+      <p style="margin-bottom: 16px;"><strong>Innoval Solutions</strong></p>
+      <ul>
+        <li>Parameters, constants, string operations, loops</li>
+        <li>Database JOINs (EKKO, EKPO, LFA1) &amp; Open SQL</li>
+        <li>Internal tables: DELETE, SORT, LOOP</li>
+        <li>Selection screens, radio buttons, date validation</li>
+        <li>Classical reports: TOP-OF-PAGE, END-OF-PAGE</li>
+        <li>FORM/ENDFORM, INCLUDE programs, Function Modules</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2>Featured Projects</h2>
+      <div class="project-item">
+        <h3>📦 BookNest — Book Shop Ordering &amp; Billing <span class="badge">SAP ABAP</span></h3>
+        <ul>
+          <li>Developed Module Pool program SAPMZ63_ORDER</li>
+          <li>Created 5 custom database tables with 4 includes (TOP, O01, I01, F01)</li>
+          <li>Built 4 screens with custom GUI statuses, subscreen flow logic, and PAI LOOP</li>
+        </ul>
+      </div>
+      <div class="project-item">
+        <h3>🌐 Django Web Applications <span class="badge">Python</span></h3>
+        <p>REST blog with full CRUD &amp; admin panel, role-based auth system, and this portfolio website.</p>
+      </div>
+      <div class="project-item">
+        <h3>🚌 RFID Bus Ticketing System <span class="badge">IoT</span></h3>
+        <p>Automated fare collection using RFID and embedded systems.</p>
+      </div>
+      <div class="project-item">
+        <h3>🏍️ Smart Helmet Alcohol Detection <span class="badge">IoT</span></h3>
+        <p>Arduino-based detection system with a React Native monitoring app.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>Technical Skills</h2>
+      <ul>
+        <li><strong>SAP ABAP</strong> — ABAP Programming, Module Pool, Data Dictionary (SE11), Function Modules (SE37), Screen Painter, Internal Tables, Open SQL, Classical &amp; Interactive Reports</li>
+        <li><strong>Languages</strong> — C, C++, Python, JavaScript, SQL</li>
+        <li><strong>CS Fundamentals</strong> — Data Structures &amp; Algorithms, OOP, ERP Fundamentals</li>
+        <li><strong>Frameworks</strong> — Django, Django REST Framework, SQLite, MySQL</li>
+        <li><strong>Tools</strong> — SAP GUI, Postman, VS Code, Git, Agile, Scrum</li>
+        <li><strong>Soft Skills</strong> — Communication, Teamwork, Problem-Solving</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2025 Naveen Ram R M</p>
+    <div class="footer-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'projects' %}">Projects</a>
+      <a href="{% url 'resume' %}">Resume</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

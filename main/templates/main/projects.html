@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Naveen Ram R M</title>
+  <link rel="stylesheet" href="{% static '/css/style.css' %}" />
+  <script defer src="{% static '/js/theme.js' %}"></script>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo-container">
+        <img src="{% static '/images/logo.svg' %}" alt="Logo" class="logo" />
+        <div class="name">Naveen Ram R M</div>
+      </div>
+      <nav id="nav-menu">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'projects' %}" class="active">Projects</a>
+        <a href="{% url 'resume' %}">Resume</a>
+        <a href="{% url 'contact' %}">Contact</a>
+      </nav>
+      <div class="icons">
+        <button id="search-btn" aria-label="Search">🔍</button>
+        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-modal">
+      <div class="search-header">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Search pages..." autocomplete="off" />
+        <button id="search-close" aria-label="Close">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="intro reveal">
+      <h1>Projects</h1>
+      <p class="tagline">A collection of things I've built — from SAP ABAP to IoT.</p>
+    </section>
+
+    <section class="project-section reveal">
+      <h2>🏗️ SAP ABAP</h2>
+      <div class="project-item">
+        <h3>BookNest — Book Shop Ordering &amp; Billing System <span class="badge">Capstone</span></h3>
+        <ul>
+          <li>Developed Module Pool program SAPMZ63_ORDER</li>
+          <li>Created 5 custom database tables</li>
+          <li>Used 4 includes: TOP, O01, I01, F01</li>
+          <li>Developed 4 screens (0050, 0100, 0200, 0300) with custom GUI statuses</li>
+          <li>Handled subscreen flow logic, table controls, and PAI LOOP</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section reveal">
+      <h2>🌐 Web Development</h2>
+      <div class="project-item">
+        <h3>Django Web Applications <span class="badge">Python</span></h3>
+        <ul>
+          <li><strong>REST Blog</strong> — Full CRUD operations, admin panel, Postman-tested APIs</li>
+          <li><strong>Role-Based Auth System</strong> — User role management and access control</li>
+          <li><strong>Portfolio Website</strong> — This site, built with Django</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section reveal">
+      <h2>🔧 IoT / Embedded</h2>
+      <div class="project-item">
+        <h3>RFID Bus Ticketing System <span class="badge">IoT</span></h3>
+        <p>Automated fare collection using RFID and embedded systems.</p>
+      </div>
+      <div class="project-item">
+        <h3>Smart Helmet Alcohol Detection <span class="badge">IoT</span></h3>
+        <p>Arduino-based detection system with a React Native monitoring app.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Naveen Ram R M</p>
+    <div class="footer-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'projects' %}">Projects</a>
+      <a href="{% url 'resume' %}">Resume</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

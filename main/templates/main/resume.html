@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Naveen Ram R M</title>
+  <link rel="stylesheet" href="{% static '/css/style.css' %}">
+  <script defer src="{% static '/js/theme.js' %}"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo-container">
+        <img src="{% static '/images/logo.svg' %}" alt="Logo" class="logo" />
+        <div class="name">Naveen Ram R M</div>
+      </div>
+      <nav id="nav-menu">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'resume' %}" class="active">Resume</a>
+        <a href="{% url 'contact' %}">Contact</a>
+      </nav>
+      <div class="icons">
+        <button id="search-btn" aria-label="Search">🔍</button>
+        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-modal">
+      <div class="search-header">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Search pages..." autocomplete="off" />
+        <button id="search-close" aria-label="Close">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <main class="resume-container">
+    <section class="resume-section reveal">
+      <h1>Resume</h1>
+      <div class="resume-actions">
+        <a href="{% static 'file/Resume2.pdf' %}" download class="btn-resume">
+          ⬇️ Download PDF
+        </a>
+        <a href="{% static 'file/Resume2.pdf' %}" target="_blank" class="btn-resume">
+          👁️ View PDF
+        </a>
+      </div>
+      <div class="resume-preview">
+        <iframe
+          src="{% static 'file/Resume2.pdf' %}"
+          width="100%"
+          height="700">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Naveen Ram R M</p>
+    <div class="footer-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'projects' %}">Projects</a>
+      <a href="{% url 'resume' %}">Resume</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
