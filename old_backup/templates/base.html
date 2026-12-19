@@ -1,0 +1,77 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Naveen Ram RM — junior video editor and graphic designer based in Bangalore, India.">
+    <title>{% block title %}Naveen Ram RM — Video Editor & Graphic Designer{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="space-background" aria-hidden="true">
+        <canvas id="space-canvas"></canvas>
+        <div class="space-hatch"></div>
+        <div class="space-grain"></div>
+        <div class="space-vignette"></div>
+    </div>
+
+    <!-- Fixed portrait camera: the portrait and badges move together while the page scrolls. -->
+    <div class="camera-visual" id="camera-visual" aria-hidden="true">
+        <div class="camera-overlay"></div>
+        <div class="camera-frame" id="camera-frame">
+            <img class="camera-photo"
+                 id="camera-photo"
+                 src="{% static 'images/IMG_3880.jpg' %}"
+                 data-fallback-src="{% static 'images/profile-placeholder.svg' %}"
+                 alt=""
+                 width="1200"
+                 height="1600">
+            <span class="camera-badge badge-premiere">Premiere Pro</span>
+            <span class="camera-badge badge-after-effects">After Effects</span>
+            <span class="camera-badge badge-photoshop">Photoshop</span>
+            <span class="camera-badge badge-illustrator">Illustrator</span>
+            <span class="camera-badge badge-davinci">DaVinci Resolve</span>
+            <span class="camera-badge badge-capcut">CapCut</span>
+            <span class="camera-badge badge-editor">Video Editor</span>
+            <span class="camera-badge badge-designer">Graphic Designer</span>
+        </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+        <a class="brand-lockup" href="#intro" aria-label="Naveen Ram RM, home">
+            <span class="brand-name">NAVEEN/RM</span>
+            <span class="brand-subtitle">Video editor · Graphic designer</span>
+        </a>
+
+        <button class="round-menu-button" id="round-menu-button" type="button"
+                aria-expanded="false" aria-controls="menu-overlay" aria-label="Open navigation">
+            <span></span><span></span>
+        </button>
+    </header>
+
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+        <button class="menu-overlay-close" id="menu-overlay-close" type="button" aria-label="Close navigation">×</button>
+        <nav class="overlay-nav" aria-label="Primary navigation">
+            <a href="#intro">Intro</a>
+            <a href="#work">Work</a>
+            <a href="#story">My story</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="{% static 'js/main.js' %}?v=3" defer></script>
+</body>
+</html>

@@ -34,4 +34,5 @@ def index(request):
         'categories': Category.objects.all(),
         'projects': projects,
     }
-    return render(request, 'index.html', context)
+    # The new scroll-driven portfolio is a standalone template.
+    return render(request, 'portfolio/index.html', context)

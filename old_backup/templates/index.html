@@ -19,7 +19,7 @@
                 </div>
                 <div class="clapper-body">
                     <span class="clapper-prefix">I am a</span>
-                    <strong id="role-text">Video Editor</strong>
+                    <strong id="role-text">Graphic Designer</strong>
                     <small id="role-counter">01 / 05</small>
                 </div>
             </div>
@@ -161,52 +161,68 @@
         <h2 id="story-title">My timeline.</h2>
     </header>
 
-    <div class="timeline-editor" id="timeline-editor">
-        <div class="timeline-toolbar">
-            <span class="timeline-timecode" id="timeline-timecode">00:00:04</span>
-            <div class="timeline-tools" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="story-layout">
+        <div class="story-intro-copy">
+            <p>My path moves from education to software internships and into video editing and graphic design.</p>
         </div>
 
-        <div class="timeline-ruler" aria-hidden="true">
-            <span>2023</span><span>2024</span><span>2024</span><span>2025</span><span>[Year]</span>
+        <div class="vertical-timeline" id="timeline-editor">
+            <div class="timeline-track-line" aria-hidden="true">
+                <span class="timeline-playhead" id="timeline-playhead"></span>
+            </div>
+
+            <div class="timeline-entries">
+                <article class="timeline-entry" data-index="1" tabindex="0">
+                    <span class="timeline-entry-icon" aria-hidden="true">01</span>
+                    <p class="timeline-entry-label">Education · 2023</p>
+                    <h3>B.Com IT</h3>
+                    <p class="timeline-entry-date">2023 · Bachelor of Commerce — Information Technology</p>
+                    <ul>
+                        <li>Completed my undergraduate degree in 2023.</li>
+                    </ul>
+                </article>
+
+                <article class="timeline-entry" data-index="2" tabindex="0">
+                    <span class="timeline-entry-icon" aria-hidden="true">02</span>
+                    <p class="timeline-entry-label">Internship · 2024</p>
+                    <h3>Software Developer Intern</h3>
+                    <p class="timeline-entry-date">Jan–Jun 2024 · e-Centric Consultancy Services</p>
+                    <ul>
+                        <li>Worked as a software developer intern during the first half of 2024.</li>
+                    </ul>
+                </article>
+
+                <article class="timeline-entry" data-index="3" tabindex="0">
+                    <span class="timeline-entry-icon" aria-hidden="true">03</span>
+                    <p class="timeline-entry-label">Internship · 2024</p>
+                    <h3>Backend Developer Intern</h3>
+                    <p class="timeline-entry-date">Jul–Sep 2024 · Unfold</p>
+                    <ul>
+                        <li>Worked as a backend developer intern for three months.</li>
+                    </ul>
+                </article>
+
+                <article class="timeline-entry" data-index="4" tabindex="0">
+                    <span class="timeline-entry-icon" aria-hidden="true">04</span>
+                    <p class="timeline-entry-label">Education · 2025</p>
+                    <h3>MCA</h3>
+                    <p class="timeline-entry-date">2025 · Master of Computer Applications</p>
+                    <ul>
+                        <li>Completed my postgraduate degree in 2025.</li>
+                    </ul>
+                </article>
+
+                <article class="timeline-entry timeline-entry-placeholder" data-index="5" tabindex="0">
+                    <span class="timeline-entry-icon" aria-hidden="true">05</span>
+                    <p class="timeline-entry-label">[PLACEHOLDER] · Creative work</p>
+                    <h3>[Started in video editing & design]</h3>
+                    <p class="timeline-entry-date">[Date range] · [Company or independent work]</p>
+                    <ul>
+                        <li>[Placeholder — add your start date and relevant creative work here]</li>
+                    </ul>
+                </article>
+            </div>
         </div>
-
-        <div class="timeline-tracks" id="timeline-tracks">
-            <div class="timeline-playhead" id="timeline-playhead" role="slider" tabindex="0" aria-label="Timeline playhead" aria-valuemin="1" aria-valuemax="5" aria-valuenow="4"></div>
-
-            <button class="timeline-clip" type="button" data-index="1" data-year="2023" data-time="00:00:01">
-                <small>EDU 01</small>
-                <strong>B.Com IT</strong>
-                <span>2023</span>
-            </button>
-            <button class="timeline-clip" type="button" data-index="2" data-year="2024" data-time="00:00:02">
-                <small>WORK 02</small>
-                <strong>Software Developer Intern</strong>
-                <span>Jan–Jun 2024 · e-Centric</span>
-            </button>
-            <button class="timeline-clip" type="button" data-index="3" data-year="2024" data-time="00:00:03">
-                <small>WORK 03</small>
-                <strong>Backend Developer Intern</strong>
-                <span>Jul–Sep 2024 · Unfold</span>
-            </button>
-            <button class="timeline-clip is-active" type="button" data-index="4" data-year="2025" data-time="00:00:04">
-                <small>EDU 04</small>
-                <strong>MCA</strong>
-                <span>2025</span>
-            </button>
-            <button class="timeline-clip timeline-clip-placeholder" type="button" data-index="5" data-year="[Year]" data-time="00:00:05">
-                <small>CREATIVE 05</small>
-                <strong>[Video editing & design]</strong>
-                <span>[Date range]</span>
-            </button>
-        </div>
-
-        <aside class="timeline-details" aria-live="polite">
-            <p class="mono-label" id="timeline-detail-label">Clip 04 / Education</p>
-            <h3 id="timeline-detail-title">MCA</h3>
-            <p id="timeline-detail-meta">2025 · Master of Computer Applications</p>
-            <p id="timeline-detail-copy">Completed my postgraduate degree in 2025.</p>
-        </aside>
     </div>
 </section>
 

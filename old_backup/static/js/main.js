@@ -1,5 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
     const header = document.getElementById('site-header');
+
+    // Camera tuning: all scale, position, rotation and blur values live here.
+    // The timeline uses these points from page progress 0 to 1.
+    const CAMERA_PATH = {
+        initial: { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, rotation: 0, filter: 'blur(0px)' },
+        panRight: { x: '26vw', y: '-2vh', scale: 1.4, rotation: 0, filter: 'blur(0px)' },
+        blurIn: { x: '18vw', y: '2vh', scale: 2.8, rotation: 0, filter: 'blur(5px)' },
+        faceClose: { x: '12vw', y: '-2vh', scale: 3.5, rotation: 0, filter: 'blur(0px)' },
+        tiltStart: { x: '-12vw', y: '1vh', scale: 3.2, rotation: 4, filter: 'blur(0px)' },
+        tiltLeft: { x: '-22vw', y: '-1vh', scale: 2.2, rotation: 8, filter: 'blur(0px)' },
+        returnNear: { x: 0, y: 0, scale: 1.2, rotation: 0, filter: 'blur(0px)' },
+        returnStart: { x: 0, y: 0, scale: 1, rotation: 0, filter: 'blur(0px)' },
+    };
+    // Beginner note: the canvas draws a lightweight, full-screen background.
+    // Each draw function handles one visual layer so the effects stay easy to tune.
     const setupSpaceBackground = () => {
         const canvas = document.getElementById('space-canvas');
         const context = canvas?.getContext('2d');
@@ -23,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         const rgba = (color, alpha) => `rgba(${color[0]},${color[1]},${color[2]},${alpha})`;
         const colors = {
+            text: readColor('--text'),
             cyan: readColor('--neon-cyan'),
             coral: readColor('--neon-coral'),
             green: readColor('--neon-green'),
@@ -107,18 +123,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 const twinkle = reducedMotion
                     ? 1
                     : .72 + Math.sin(time * .001 * star.speed * starSpeed + star.phase) * .28;
-                context.fillStyle = rgba([255, 255, 255], star.alpha * starOpacity * twinkle);
+                context.fillStyle = rgba(colors.text, star.alpha * starOpacity * twinkle);
                 context.beginPath();
                 context.arc(x, y, star.size, 0, Math.PI * 2);
                 context.fill();
             });
         };
 
+        // Reduced-motion mode only draws one static star layer.
         const drawStaticStars = () => {
             context.clearRect(0, 0, width, height);
             drawStars(0);
         };
 
+        // Four soft radial gradients drift at very low opacity.
         const drawNebulae = (time) => {
             const nebulae = [
                 { color: colors.cyan, x: .18, y: .24, radius: .34 },
@@ -143,13 +161,14 @@ document.addEventListener('DOMContentLoaded', () => {
             context.globalCompositeOperation = 'source-over';
         };
 
+        // Film-reel planets rotate and drift like faint objects in space.
         const drawFilmReel = (planet, time) => {
             const x = planet.x * width + Math.sin(time * .00007 * elementSpeed + planet.phase) * 18;
             const y = planet.y * height + Math.cos(time * .00006 * elementSpeed + planet.phase) * 14;
             context.save();
             context.translate(x, y);
             context.rotate(time * .00008 * planet.speed * elementSpeed);
-            context.strokeStyle = rgba([255, 255, 255], elementOpacity);
+            context.strokeStyle = rgba(colors.text, elementOpacity);
             context.lineWidth = 1;
             context.beginPath();
             context.arc(0, 0, planet.radius, 0, Math.PI * 2);
@@ -166,11 +185,12 @@ document.addEventListener('DOMContentLoaded', () => {
             context.restore();
         };
 
+        // Orbit rings are editing tracks with tiny moving clip blocks.
         const drawOrbit = (orbit, time) => {
             context.save();
             context.translate(orbit.x * width, orbit.y * height);
             context.rotate(-.12);
-            context.strokeStyle = rgba([255, 255, 255], elementOpacity * .55);
+            context.strokeStyle = rgba(colors.text, elementOpacity * .55);
             context.lineWidth = 1;
             context.beginPath();
             context.ellipse(0, 0, orbit.rx, orbit.ry, 0, 0, Math.PI * 2);
@@ -183,10 +203,11 @@ document.addEventListener('DOMContentLoaded', () => {
             context.restore();
         };
 
+        // A slow playhead line and ticking timecode cross the screen.
         const drawPlayhead = (time) => {
             const progress = .5 + Math.sin(time * .00008 * playheadSpeed) * .5;
             const x = width * (.12 + progress * .76);
-            context.strokeStyle = rgba([255, 255, 255], elementOpacity * .75);
+            context.strokeStyle = rgba(colors.text, elementOpacity * .75);
             context.lineWidth = 1;
             context.beginPath();
             context.moveTo(x, 0);
@@ -198,15 +219,16 @@ document.addEventListener('DOMContentLoaded', () => {
             context.fillStyle = rgba(colors.coral, elementOpacity * 1.25);
             context.fillRect(-5, -5, 10, 10);
             context.restore();
-            context.fillStyle = rgba([255, 255, 255], elementOpacity * 1.2);
+            context.fillStyle = rgba(colors.text, elementOpacity * 1.2);
             context.font = '10px "JetBrains Mono", monospace';
             context.fillText(`00:00:${String(5 + Math.floor(time / 1000) % 5).padStart(2, '0')}`, x + 12, height * .48 - 12);
         };
 
+        // A faint REC dot and viewfinder corners sit in the top-right corner.
         const drawRec = (time) => {
             const x = width - 70;
             const y = 52;
-            context.strokeStyle = rgba([255, 255, 255], elementOpacity * .8);
+            context.strokeStyle = rgba(colors.text, elementOpacity * .8);
             context.lineWidth = 1;
             context.beginPath();
             context.moveTo(x - 24, y - 18);
@@ -222,11 +244,12 @@ document.addEventListener('DOMContentLoaded', () => {
             context.beginPath();
             context.arc(x - 12, y, 3, 0, Math.PI * 2);
             context.fill();
-            context.fillStyle = rgba([255, 255, 255], elementOpacity);
+            context.fillStyle = rgba(colors.text, elementOpacity);
             context.font = '9px "JetBrains Mono", monospace';
             context.fillText('REC', x - 4, y + 3);
         };
 
+        // Small bottom-edge bars create a subtle audio waveform.
         const drawWaveform = (time) => {
             const barCount = compactScreen ? 28 : 72;
             const gap = width / barCount;
@@ -238,6 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
+        // A rare film-strip comet appears only occasionally.
         const drawFilmStrip = (time) => {
             if (!filmStrip && Math.random() < .0007) {
                 filmStrip = {
@@ -253,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
             context.save();
             context.translate(x, y);
             context.rotate(-.22);
-            context.strokeStyle = rgba([255, 255, 255], elementOpacity * .8);
+            context.strokeStyle = rgba(colors.text, elementOpacity * .8);
             context.strokeRect(0, 0, 90, 32);
             for (let index = 0; index < 5; index += 1) {
                 context.fillRect(index * 18 + 4, 4, 8, 5);
@@ -281,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
             frameId = window.requestAnimationFrame(animate);
         };
 
+        // Stop the animation loop while the tab is hidden.
         const start = () => {
             if (running || reducedMotion || document.hidden) return;
             running = true;
@@ -346,19 +371,21 @@ document.addEventListener('DOMContentLoaded', () => {
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true });
 
-    // Scroll reveal: one observer adds staggered transform/opacity motion to existing groups.
+    // Beginner note: IntersectionObserver watches each item and adds a class
+    // only when it enters the viewport. CSS handles the transform and opacity.
     const setupScrollReveal = () => {
         const groups = [
             [...document.querySelectorAll('[data-film-reveal]:not(#intro), [data-reveal]')],
             [...document.querySelectorAll('.work-heading')],
             [...document.querySelectorAll('.story-heading')],
             [...document.querySelectorAll('.poster-card')],
-            [...document.querySelectorAll('.timeline-clip')],
+            [...document.querySelectorAll('.timeline-entry')],
             [...document.querySelectorAll('.footer-column')],
             [...document.querySelectorAll('.contact-main > *')],
         ];
 
-        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!('IntersectionObserver' in window) || reducedMotion) {
             groups.flat().forEach((item) => item.classList.add('is-reveal-visible'));
             return;
         }
@@ -371,6 +398,8 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }, { threshold: .14, rootMargin: '0px 0px -8% 0px' });
 
+        // Items in each group get a small stagger, but every animation remains
+        // a simple fade plus upward slide.
         groups.forEach((items) => {
             items.forEach((item, index) => {
                 item.classList.add('reveal-ready');
@@ -383,9 +412,9 @@ document.addEventListener('DOMContentLoaded', () => {
     setupScrollReveal();
 
     const roleNames = [
+        'Graphic Designer',
         'Video Editor',
         'Reels Editor',
-        'Graphic Designer',
         'Thumbnail Designer',
         'Content Creator',
     ];
@@ -650,27 +679,46 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    const mobileMenuButton = document.getElementById('mobile-menu-button');
-    const primaryNav = document.getElementById('primary-nav');
+    const roundMenuButton = document.getElementById('round-menu-button');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const menuOverlayClose = document.getElementById('menu-overlay-close');
+    const overlayNav = menuOverlay?.querySelector('.overlay-nav');
 
-    mobileMenuButton?.addEventListener('click', () => {
-        const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true';
-        mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
-        mobileMenuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-        primaryNav?.classList.toggle('is-open', !isOpen);
+    const closeMenuOverlay = () => {
+        menuOverlay?.classList.remove('is-open');
+        menuOverlay?.setAttribute('aria-hidden', 'true');
+        roundMenuButton?.setAttribute('aria-expanded', 'false');
+        roundMenuButton?.setAttribute('aria-label', 'Open navigation');
+        document.body.classList.remove('modal-open');
+        roundMenuButton?.focus();
+    };
+
+    const openMenuOverlay = () => {
+        menuOverlay?.classList.add('is-open');
+        menuOverlay?.setAttribute('aria-hidden', 'false');
+        roundMenuButton?.setAttribute('aria-expanded', 'true');
+        roundMenuButton?.setAttribute('aria-label', 'Close navigation');
+        document.body.classList.add('modal-open');
+        menuOverlayClose?.focus();
+    };
+
+    roundMenuButton?.addEventListener('click', () => {
+        if (menuOverlay?.classList.contains('is-open')) closeMenuOverlay();
+        else openMenuOverlay();
+    });
+    menuOverlayClose?.addEventListener('click', closeMenuOverlay);
+    overlayNav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenuOverlay);
     });
 
-    primaryNav?.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-            const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true';
-            if (isOpen) {
-                mobileMenuButton.setAttribute('aria-expanded', 'false');
-                mobileMenuButton.setAttribute('aria-label', 'Open navigation');
-                primaryNav.classList.remove('is-open');
-            }
-        });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuOverlay?.classList.contains('is-open')) {
+            closeMenuOverlay();
+        }
     });
 
+    // Lenis makes wheel/trackpad scrolling smooth. If the CDN fails or the
+    // constructor throws, the fallback below uses normal browser scrolling.
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let lenis = null;
         if (window.Lenis) {
@@ -687,6 +735,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (lenis) {
+            window.portfolioLenis = lenis;
+            try {
+                lenis.on('scroll', () => {
+                    if (window.ScrollTrigger) window.ScrollTrigger.update();
+                });
+            } catch (error) {
+                console.warn('Lenis scroll sync failed; ScrollTrigger will use normal scroll events.', error);
+            }
+
             const raf = (time) => {
                 lenis.raf(time);
                 window.requestAnimationFrame(raf);
@@ -700,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (!target) return;
                     event.preventDefault();
                     lenis.scrollTo(target, { offset: -20, duration: 1.2 });
-                    primaryNav?.classList.remove('is-open');
+                    closeMenuOverlay();
                 });
             });
         } else {
@@ -728,6 +785,58 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { passive: true });
         }
     }
+
+    // The fixed portrait follows a scrubbed camera path across the full page.
+    const setupScrollDrivenPortrait = () => {
+        const cameraVisual = document.getElementById('camera-visual');
+        const cameraFrame = document.getElementById('camera-frame');
+        const cameraPhoto = document.getElementById('camera-photo');
+        if (!cameraVisual || !cameraFrame) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const compactScreen = window.matchMedia('(max-width: 700px)').matches;
+
+        const useCameraFallback = () => {
+            if (!cameraPhoto) return;
+            const fallbackSource = cameraPhoto.dataset.fallbackSrc;
+            if (!fallbackSource || cameraPhoto.src.endsWith(fallbackSource)) return;
+            cameraPhoto.src = fallbackSource;
+        };
+        cameraPhoto?.addEventListener('error', useCameraFallback);
+        if (cameraPhoto?.complete && cameraPhoto.naturalWidth === 0) useCameraFallback();
+
+        if (reducedMotion || compactScreen || !window.gsap || !window.ScrollTrigger) {
+            cameraVisual.classList.add('is-static');
+            if (window.gsap) window.gsap.set(cameraFrame, CAMERA_PATH.initial);
+            return;
+        }
+
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        window.gsap.set(cameraFrame, CAMERA_PATH.initial);
+
+        const cameraTimeline = window.gsap.timeline({
+            scrollTrigger: {
+                trigger: document.body,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 1,
+                invalidateOnRefresh: true,
+            },
+        });
+
+        cameraTimeline
+            .to(cameraFrame, { ...CAMERA_PATH.panRight, duration: .15, ease: 'none' })
+            .to(cameraFrame, { ...CAMERA_PATH.blurIn, duration: .15, ease: 'none' })
+            .to(cameraFrame, { ...CAMERA_PATH.faceClose, duration: .25, ease: 'none' })
+            .to(cameraFrame, { ...CAMERA_PATH.tiltStart, duration: .05, ease: 'none' })
+            .to(cameraFrame, { ...CAMERA_PATH.tiltLeft, duration: .20, ease: 'none' })
+            .to(cameraFrame, { ...CAMERA_PATH.returnNear, duration: .10, ease: 'none' })
+            .to(cameraFrame, { ...CAMERA_PATH.returnStart, duration: .10, ease: 'none' });
+
+        window.ScrollTrigger.refresh();
+    };
+
+    setupScrollDrivenPortrait();
 
     const countdownLoader = document.getElementById('countdown-loader');
     const countdownNumber = document.getElementById('countdown-number');
@@ -1053,91 +1162,53 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('gallery-back')?.addEventListener('click', closeWorkGallery);
 
     const timelineEditor = document.getElementById('timeline-editor');
-    const timelineTracks = document.getElementById('timeline-tracks');
     const timelinePlayhead = document.getElementById('timeline-playhead');
-    const timelineClips = [...document.querySelectorAll('.timeline-clip')];
-    const timelineTimecode = document.getElementById('timeline-timecode');
-    const timelineDetailLabel = document.getElementById('timeline-detail-label');
-    const timelineDetailTitle = document.getElementById('timeline-detail-title');
-    const timelineDetailMeta = document.getElementById('timeline-detail-meta');
-    const timelineDetailCopy = document.getElementById('timeline-detail-copy');
+    const timelineEntries = [...document.querySelectorAll('.timeline-entry')];
 
-    const timelineDetails = [
-        { label: 'Clip 01 / Education', title: 'B.Com IT', meta: '2023 · Bachelor of Commerce — Information Technology', copy: 'Completed my undergraduate degree in 2023.' },
-        { label: 'Clip 02 / Internship', title: 'Software Developer Intern', meta: 'Jan–Jun 2024 · e-Centric Consultancy Services', copy: 'Worked as a software developer intern during the first half of 2024.' },
-        { label: 'Clip 03 / Internship', title: 'Backend Developer Intern', meta: 'Jul–Sep 2024 · Unfold', copy: 'Worked as a backend developer intern for three months.' },
-        { label: 'Clip 04 / Education', title: 'MCA', meta: '2025 · Master of Computer Applications', copy: 'Completed my postgraduate degree in 2025.' },
-        { label: 'Clip 05 / Creative work', title: '[Started in video editing & design]', meta: '[Date range] · [Company or independent work]', copy: '[Placeholder — add your start date and relevant creative work here]' },
-    ];
-
-    const activateTimelineClip = (index) => {
-        const clip = timelineClips.find((item) => Number(item.dataset.index) === index);
-        if (!clip) return;
-
-        timelineClips.forEach((item) => item.classList.remove('is-active'));
-        clip.classList.add('is-active');
-
-        if (timelinePlayhead) {
-            timelinePlayhead.setAttribute('aria-valuenow', String(index));
-            timelinePlayhead.style.left = `${((index - 0.5) / 5) * 100}%`;
-        }
-        if (timelineTimecode) timelineTimecode.textContent = clip.dataset.time || `00:00:0${index}`;
-
-        const details = timelineDetails[index - 1];
-        if (details) {
-            if (timelineDetailLabel) timelineDetailLabel.textContent = details.label;
-            if (timelineDetailTitle) timelineDetailTitle.textContent = details.title;
-            if (timelineDetailMeta) timelineDetailMeta.textContent = details.meta;
-            if (timelineDetailCopy) timelineDetailCopy.textContent = details.copy;
-        }
+    const activateTimelineEntry = (entry) => {
+        if (!entry) return;
+        timelineEntries.forEach((item) => item.classList.toggle('is-active', item === entry));
     };
 
-    timelineClips.forEach((clip) => {
-        clip.addEventListener('click', () => activateTimelineClip(Number(clip.dataset.index)));
-    });
-
-    timelinePlayhead?.addEventListener('keydown', (event) => {
-        const current = Number(timelinePlayhead.getAttribute('aria-valuenow') || 4);
-        if (event.key === 'ArrowLeft') {
-            event.preventDefault();
-            activateTimelineClip(Math.max(1, current - 1));
-        }
-        if (event.key === 'ArrowRight') {
-            event.preventDefault();
-            activateTimelineClip(Math.min(5, current + 1));
-        }
-    });
-
-    let draggingPlayhead = false;
-    const movePlayhead = (event) => {
-        if (!timelineTracks || !timelinePlayhead) return;
-        const rect = timelineTracks.getBoundingClientRect();
-        const clientX = event.touches ? event.touches[0].clientX : event.clientX;
-        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const index = Math.max(1, Math.min(5, Math.round(ratio * 5) || 1));
-        activateTimelineClip(index);
+    const moveTimelinePlayhead = () => {
+        if (!timelineEditor || !timelinePlayhead) return;
+        const rect = timelineEditor.getBoundingClientRect();
+        const travel = Math.max(0, timelineEditor.offsetHeight - timelinePlayhead.offsetHeight);
+        const progress = Math.max(0, Math.min(1,
+            (window.innerHeight * .55 - rect.top) / Math.max(rect.height, 1)
+        ));
+        timelinePlayhead.style.transform = `translate(-50%, ${progress * travel}px)`;
     };
 
-    timelinePlayhead?.addEventListener('pointerdown', (event) => {
-        draggingPlayhead = true;
-        timelinePlayhead.setPointerCapture(event.pointerId);
-    });
-    timelinePlayhead?.addEventListener('pointermove', (event) => {
-        if (draggingPlayhead) movePlayhead(event);
-    });
-    timelinePlayhead?.addEventListener('pointerup', () => {
-        draggingPlayhead = false;
+    let timelineFrame = 0;
+    const queueTimelineMarker = () => {
+        window.cancelAnimationFrame(timelineFrame);
+        timelineFrame = window.requestAnimationFrame(moveTimelinePlayhead);
+    };
+
+    window.addEventListener('scroll', queueTimelineMarker, { passive: true });
+    window.addEventListener('resize', queueTimelineMarker);
+
+    timelineEntries.forEach((entry) => {
+        entry.addEventListener('click', () => activateTimelineEntry(entry));
+        entry.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                activateTimelineEntry(entry);
+            }
+        });
     });
 
-    if ('IntersectionObserver' in window && timelineEditor) {
-        const timelineObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const progress = (window.scrollY - timelineEditor.offsetTop) / Math.max(300, timelineEditor.offsetHeight);
-                const index = Math.max(1, Math.min(5, Math.round(progress * 5) + 3));
-                activateTimelineClip(index);
-            });
-        }, { threshold: [0.2, 0.5, 0.8] });
-        timelineObserver.observe(timelineEditor);
+    if ('IntersectionObserver' in window && timelineEntries.length) {
+        const entryObserver = new IntersectionObserver((entries) => {
+            const visible = entries
+                .filter((item) => item.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (visible) activateTimelineEntry(visible.target);
+        }, { threshold: [.35, .55, .75] });
+        timelineEntries.forEach((entry) => entryObserver.observe(entry));
     }
+
+    activateTimelineEntry(timelineEntries[0]);
+    queueTimelineMarker();
 });
